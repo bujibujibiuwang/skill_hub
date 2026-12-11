@@ -11,12 +11,17 @@ SPEC.loader.exec_module(MODULE)
 
 class SkillManagerTests(unittest.TestCase):
     def test_catalog_has_one_managed_skill(self):
-        self.assertEqual(MODULE.names_in_catalog(), {"business-algorithm-visualizer"})
+        self.assertEqual(MODULE.names_in_catalog(), {"algorithm-explanation", "business-algorithm-visualizer"})
 
     def test_managed_skill_has_skill_file(self):
         skill = ROOT / "skills/business-algorithm-visualizer/SKILL.md"
         self.assertTrue(skill.is_file())
         self.assertEqual(MODULE.read_frontmatter(skill)["name"], "business-algorithm-visualizer")
+
+    def test_generic_skill_has_skill_file(self):
+        skill = ROOT / "skills/algorithm-explanation/SKILL.md"
+        self.assertTrue(skill.is_file())
+        self.assertEqual(MODULE.read_frontmatter(skill)["name"], "algorithm-explanation")
 
     def test_validate(self):
         self.assertEqual(MODULE.cmd_validate(Namespace()), 0)

@@ -2,6 +2,32 @@ version: 1
 generated_at: "2026-11-13"
 hub_root: "/Users/zoeywang/Desktop/skill_hub"
 skills:
+  - name: algorithm-explanation
+    version: "0.1.0"
+    status: active
+    category: algorithm-documentation
+    description: "Create clear, traceable algorithm explanation documents from requirements, code, formulas, data definitions, or model outputs for business, product, operations, engineering, or mixed audiences."
+    source:
+      type: extracted-from-history
+      path: "/Users/zoeywang/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an"
+      artifacts:
+        - ".archify/workflow-doi-balanced-allocation-20261109-153000/candidate.json"
+        - "outputs/business-algorithm-visualizer/SKILL.md"
+        - "outputs/business-algorithm-visualizer/references/*.md"
+      imported_at: "2026-11-13"
+    managed_path: "skills/algorithm-explanation"
+    applicable_scenarios:
+      - "Turn algorithm requirements, code, formulas, model outputs, or bad cases into a reviewable explanation document"
+      - "Explain inputs, timing, constraints, objective priority, outputs, validation, trade-offs, and open boundaries"
+    dependencies:
+      runtime: []
+      tools: []
+      references:
+        - "references/document-template.md"
+        - "references/visual-selection.md"
+    installation:
+      codex_global: "~/.codex/skills/algorithm-explanation"
+      mode: symlink
   - name: business-algorithm-visualizer
     version: "0.1.0"
     status: active
