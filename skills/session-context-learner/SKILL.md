@@ -3,7 +3,7 @@ name: session-context-learner
 description: 接收 Codex 与 DeepSeek 会话 ID，可在同一请求中混合使用，从本地 Codex 历史或本地 DeepSeek 导出读取指定会话，提取有证据支持的可复用经验，按 code、doc、design、test 四类生成独立 HTML 报告 Session Learning Report，标明下一轮的使用环节和建议更新的文件。
 metadata:
   short-description: 提炼四类可落实的会话经验
-  skill-version: v1.7.0
+  skill-version: v1.8.0
 ---
 
 # 会话经验提炼
@@ -49,6 +49,12 @@ python3 <技能目录>/scripts/read_deepseek_sessions.py --session-id <DeepSeek-
 
 ## 5. 生成经验报告
 
-按 [报告格式](references/knowledge-contract.md) 生成独立 HTML，默认标题为 `Session Learning Report`，默认文件名为 `Session Learning Report.html`。报告开头提供四类导航、目标文件和简要结论。没有证据支持的类别明确标为暂无。每类使用横向表格，每条经验占一行，并保留平台、会话 ID、消息定位符、确认状态和适用范围。把具体更新建议集中放在独立的「建议更新」小节，按行写明更新对象、更新动作（`update`、`add`、`delete`）和更新内容，通过编号链接回对应经验。覆盖不完整时，说明哪些判断仍待核实。
+按 [报告数据与生成方式](references/knowledge-contract.md) 把提炼结果写入 UTF-8 JSON，再用同一渲染命令生成报告。所有 agent 都填写这份数据契约，由渲染器统一生成版式、栏目和样式。默认标题为 `Session Learning Report`，默认文件名为 `Session Learning Report.html`。
+
+```sh
+python3 <技能目录>/scripts/render_report.py <报告数据.json> "<输出目录>/Session Learning Report.html"
+```
+
+检查四类计数、证据定位和建议更新的回链是否与分析结果一致。JSON 可作为临时文件，默认只交付 HTML。
 
 将 HTML 保存到本次任务适用的输出目录，在回复中以 Session Learning Report 为链接文字并提供一句结论。本流程将目标文件的变更整理为建议供审阅；用户另行要求应用时，按当时授权范围执行。

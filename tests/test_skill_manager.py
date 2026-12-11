@@ -10,8 +10,12 @@ SPEC.loader.exec_module(MODULE)
 
 
 class SkillManagerTests(unittest.TestCase):
-    def test_catalog_has_one_managed_skill(self):
-        self.assertEqual(MODULE.names_in_catalog(), {"algorithm-explanation", "business-algorithm-visualizer"})
+    def test_catalog_lists_managed_skills(self):
+        self.assertEqual(MODULE.names_in_catalog(), {
+            "algorithm-explanation",
+            "business-algorithm-visualizer",
+            "session-context-learner",
+        })
 
     def test_managed_skill_has_skill_file(self):
         skill = ROOT / "skills/business-algorithm-visualizer/SKILL.md"

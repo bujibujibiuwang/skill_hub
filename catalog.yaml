@@ -55,3 +55,19 @@ skills:
     installation:
       codex_global: "~/.codex/skills/business-algorithm-visualizer"
       mode: symlink
+  - name: session-context-learner
+    version: "1.8.0"
+    status: active
+    category: session-learning
+    description: "从 Codex 与 DeepSeek 会话提炼四类可复用经验，通过统一模板生成 Session Learning Report。"
+    source:
+      type: local
+      path: "/Users/zoeywang/.codex/skills/session-context-learner"
+      report_template_reference: "/Users/zoeywang/Desktop/starbucks/allocation/Session Learning Report.html"
+    managed_path: "skills/session-context-learner"
+    dependencies:
+      runtime:
+        - "Python 3"
+      references:
+        - "references/knowledge-contract.md"
+        - "assets/report.html"
