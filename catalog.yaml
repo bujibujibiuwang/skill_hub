@@ -1,5 +1,5 @@
 version: 1
-generated_at: "2026-11-13"
+generated_at: "2026-12-14"
 hub_root: "/Users/zoeywang/Desktop/skill_hub"
 skills:
   - name: algorithm-explanation
@@ -56,7 +56,7 @@ skills:
       codex_global: "~/.codex/skills/business-algorithm-visualizer"
       mode: symlink
   - name: session-context-learner
-    version: "1.8.0"
+    version: "1.9.0"
     status: active
     category: session-learning
     description: "从 Codex 与 DeepSeek 会话提炼四类可复用经验，通过统一模板生成 Session Learning Report。"
@@ -71,3 +71,88 @@ skills:
       references:
         - "references/knowledge-contract.md"
         - "assets/report.html"
+  - name: test-zoey-guidelines
+    version: "0.1.0"
+    status: active
+    category: testing
+    description: "编写、执行和审查验证时使用的通用测试准则：先定义通过标准，按风险选择验证层次，用行为用例覆盖边界与反例，只报告实际执行的证据，并判断何时需要独立审查。"
+    source:
+      type: authored
+      path: "skills/test-zoey-guidelines"
+      created_at: "2026-12-14"
+    managed_path: "skills/test-zoey-guidelines"
+    applicable_scenarios:
+      - "编写或修改测试、确定验收标准、交付前验证"
+      - "判断验证层次、需要覆盖的边界与反例、是否引入独立审查"
+    dependencies:
+      runtime: []
+      tools: []
+      references: []
+    installation:
+      codex_global: "~/.codex/skills/test-zoey-guidelines"
+      mode: symlink
+  - name: doc-zoey-guidelines
+    version: "0.1.0"
+    status: active
+    category: documentation
+    description: "维护准确、可追溯且与实现一致的项目开发、设计和需求文档。创建或更新项目文档时使用。"
+    source:
+      type: authored
+      path: "skills/doc-zoey-guidelines"
+      created_at: "2026-11-13"
+    managed_path: "skills/doc-zoey-guidelines"
+    applicable_scenarios:
+      - "创建或更新项目的 dev、design、requirements 文档"
+      - "核对文档与代码、验证证据的一致性，并在变更后同步"
+    dependencies:
+      runtime: []
+      tools: []
+      references: []
+    installation:
+      codex_global: "~/.codex/skills/doc-zoey-guidelines"
+      mode: symlink
+  - name: karpathy-guidelines
+    version: "0.1.0"
+    status: active
+    category: coding
+    description: "Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria."
+    source:
+      type: external
+      upstream: "https://x.com/karpathy/status/2015883857489522876"
+      path: "/Users/zoeywang/.codex/skills/karpathy-guidelines"
+      license: "MIT"
+      imported_at: "2026-11-13"
+    managed_path: "skills/karpathy-guidelines"
+    applicable_scenarios:
+      - "编写、审查或重构代码时减少过度设计与隐藏假设"
+      - "把任务转成可验证的成功判据并按步验证"
+    dependencies:
+      runtime: []
+      tools: []
+      references: []
+    installation:
+      codex_global: "~/.codex/skills/karpathy-guidelines"
+      mode: symlink
+  - name: session-trace
+    version: "0.1.0"
+    status: active
+    category: session-observability
+    description: "把 DeepSeek Harness 会话（按 session id）渲染成单文件、可交互的 HTML 轨迹，含轮次、步骤、思考、工具调用与结果、耗时和错误。用于可视化、复盘或分享某个 DSH 会话，尤其是 Trace Insight 插件不可用或太慢时。"
+    source:
+      type: authored
+      path: "skills/session-trace"
+      created_at: "2026-12-11"
+    managed_path: "skills/session-trace"
+    applicable_scenarios:
+      - "把某个 DSH 会话渲染成可交互 HTML，用于复盘、排障或分享"
+      - "Trace Insight 插件不可用或太慢时查看会话轨迹"
+    dependencies:
+      runtime:
+        - "Node.js >= 23.8 或 $DSH_NODE_EXECUTABLE"
+      tools: []
+      references:
+        - "scripts/render-trace.mjs"
+    installation:
+      codex_global: "~/.codex/skills/session-trace"
+      dsh_global: "~/.dsh/skills/session-trace"
+      mode: symlink

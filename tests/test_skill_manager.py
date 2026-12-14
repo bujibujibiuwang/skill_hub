@@ -14,7 +14,11 @@ class SkillManagerTests(unittest.TestCase):
         self.assertEqual(MODULE.names_in_catalog(), {
             "algorithm-explanation",
             "business-algorithm-visualizer",
+            "doc-zoey-guidelines",
+            "karpathy-guidelines",
             "session-context-learner",
+            "session-trace",
+            "test-zoey-guidelines",
         })
 
     def test_managed_skill_has_skill_file(self):
@@ -26,6 +30,17 @@ class SkillManagerTests(unittest.TestCase):
         skill = ROOT / "skills/algorithm-explanation/SKILL.md"
         self.assertTrue(skill.is_file())
         self.assertEqual(MODULE.read_frontmatter(skill)["name"], "algorithm-explanation")
+
+    def test_test_guideline_skill_has_skill_file(self):
+        skill = ROOT / "skills/test-zoey-guidelines/SKILL.md"
+        self.assertTrue(skill.is_file())
+        self.assertEqual(MODULE.read_frontmatter(skill)["name"], "test-zoey-guidelines")
+
+    def test_every_catalog_skill_has_matching_frontmatter(self):
+        for name in MODULE.names_in_catalog():
+            skill = ROOT / "skills" / name / "SKILL.md"
+            self.assertTrue(skill.is_file(), name)
+            self.assertEqual(MODULE.read_frontmatter(skill)["name"], name)
 
     def test_validate(self):
         self.assertEqual(MODULE.cmd_validate(Namespace()), 0)
