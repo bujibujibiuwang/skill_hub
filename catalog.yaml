@@ -161,7 +161,7 @@ agents:
     version: "0.2.0"
     status: active
     category: review
-    description: "Independent review of algorithm design, end-to-end correctness, code quality and documentation against requirements."
+    description: "依据需求独立审查算法设计、端到端行为的正确性、代码质量及项目文档。"
     source:
       type: local
       path: "/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml"
