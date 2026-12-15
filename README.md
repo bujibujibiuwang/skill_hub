@@ -18,7 +18,7 @@
 
 | Agent | 位置 | 说明 | 来源 |
 |---|---|---|---|
-| [reviewer](agents/reviewer.toml) | `agents/reviewer.toml` | 独立审查算法设计、全局约束、端到端行为、代码质量及实现与文档的一致性 | `/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml` |
+| [reviewer](agents/reviewer.toml) | `agents/reviewer.toml` | 核查执行代理是否遵守项目编码、文档和测试规范，独立验证算法设计与端到端正确性 | `/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml` |
 
 Agents 以 Codex 自定义 Agent 的 TOML 文件维护，原始来源保持不变；通过符号链接接入使用位置：
 

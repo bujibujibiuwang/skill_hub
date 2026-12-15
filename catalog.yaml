@@ -158,16 +158,17 @@ skills:
       mode: symlink
 agents:
   - name: reviewer
-    version: "0.2.0"
+    version: "0.3.0"
     status: active
     category: review
-    description: "依据需求独立审查算法设计、端到端行为的正确性、代码质量及项目文档。"
+    description: "核查执行代理是否遵守项目编码、文档和测试规范，独立验证算法设计与端到端正确性。"
     source:
       type: local
       path: "/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml"
       imported_at: "2026-12-15"
     managed_path: "agents/reviewer.toml"
     applicable_scenarios:
+      - "按项目编码、文档和测试条款核查执行证据与遗漏义务"
       - "用反例和独立复算检查算法目标、全局约束与端到端行为"
       - "对当前任务的代码改动做独立审查"
       - "核对实现与项目设计、需求、开发文档是否一致"
