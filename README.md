@@ -14,6 +14,22 @@
 | [session-trace](skills/session-trace/SKILL.md) | session-observability | 把 DSH 会话渲染成单文件、可交互的 HTML 轨迹 | 作者维护 |
 | [test-zoey-guidelines](skills/test-zoey-guidelines/SKILL.md) | testing | 编写、执行和审查验证时的通用准则：通过标准、验证层次、行为用例、证据纪律与独立审查 | 作者维护 |
 
+## Agents
+
+| Agent | 位置 | 说明 | 来源 |
+|---|---|---|---|
+| [reviewer](agents/reviewer.toml) | `agents/reviewer.toml` | 独立审查算法设计、全局约束、端到端行为、代码质量及实现与文档的一致性 | `/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml` |
+
+Agents 以 Codex 自定义 Agent 的 TOML 文件维护，原始来源保持不变；通过符号链接接入使用位置：
+
+```bash
+# 全局可用（若 ~/.codex/agents 已有其他 Agent，改为逐文件链接 reviewer.toml）
+ln -s "$PWD/agents" ~/.codex/agents
+
+# 让某个项目直接使用 hub 中的 Agent（先确认原 .codex/agents 已备份）
+ln -s "$PWD/agents" /path/to/project/.codex/agents
+```
+
 ## 常用命令
 
 ```bash

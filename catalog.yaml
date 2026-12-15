@@ -156,3 +156,25 @@ skills:
       codex_global: "~/.codex/skills/session-trace"
       dsh_global: "~/.dsh/skills/session-trace"
       mode: symlink
+agents:
+  - name: reviewer
+    version: "0.2.0"
+    status: active
+    category: review
+    description: "Independent review of algorithm design, end-to-end correctness, code quality and documentation against requirements."
+    source:
+      type: local
+      path: "/Users/zoeywang/Desktop/starbucks/allocation/.codex/agents/reviewer.toml"
+      imported_at: "2026-12-15"
+    managed_path: "agents/reviewer.toml"
+    applicable_scenarios:
+      - "用反例和独立复算检查算法目标、全局约束与端到端行为"
+      - "对当前任务的代码改动做独立审查"
+      - "核对实现与项目设计、需求、开发文档是否一致"
+    dependencies:
+      runtime: []
+      tools: []
+    installation:
+      codex_global: "~/.codex/agents/reviewer.toml"
+      codex_project: "<project>/.codex/agents/reviewer.toml"
+      mode: symlink
