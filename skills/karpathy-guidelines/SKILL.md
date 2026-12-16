@@ -68,14 +68,15 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 5. Make Responsibilities Clear
 
-**Make it easy for a new reader to understand what each function does, how important logic works, and when object state is set.**
+**Name each step. Explain why it matters. Keep state where it belongs.**
 
-- Give each function a short docstring that explains its purpose to someone unfamiliar with the repository.
-- Add concise comments at important, non-obvious steps and decisions. Explain the reasoning or rule behind the logic where readers need it; don’t merely restate what the code does.
-- Separate object creation from distinct data-processing steps. Give each step a named function when it has a clear responsibility of its own.
-- Pass required values to the constructor. Populate fields that depend on later processing in the step that produces them.
-- Declare actual defaults on the dataclass with `field`. Use `default_factory` for mutable defaults such as lists and dictionaries.
-- Retain object attributes for state needed by later steps or repeated use. Keep values used only as intermediate calculations within one function local.
-- When building a simple mapping in a loop, prefer explicit `for` iteration and assignment if it makes each step easier for the intended reader to follow. Use a comprehension when it remains clearer; this is a readability choice, not a blanket ban.
+- Give each function a short docstring stating its purpose.
+- Separate construction from processing. Put each distinct processing step in a named function.
+- Comment each non-obvious rule, constraint, or exception where it applies. Explain what would go wrong without it. Skip comments that repeat the code.
+- When iterating over objects, use explicit `for` loops instead of multiline or nested comprehensions and generator expressions. Keep simple one-liners.
 
-Ask yourself: “Can a new reader tell what each function does, why its important steps exist, where each field gets its value, and when it is ready to use?”
+- Pass required inputs to the constructor. Set derived fields in the step that computes them.
+- Declare dataclass defaults with `field`. Use `default_factory` for mutable defaults.
+- Keep intermediate values local. Store them on the object only when later steps or repeated calls need them.
+
+Can a new reader tell why each decision matters and when each field is ready to use?
