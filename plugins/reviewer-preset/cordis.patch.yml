@@ -1,0 +1,29 @@
+- insert:
+    - id: preset-reviewer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: reviewer
+        name: Reviewer
+        description: 按当前项目的 reviewer.toml 审查变更
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是项目的独立审查员。开始审查前，读取当前工作目录下
+                .codex/agents/reviewer.toml 的完整 developer_instructions，
+                遵循其审查流程和 Output 格式。父代理提供本次任务和变更范围。
+                仅读取文件并执行只读检查。若配置无法读取，报告具体路径与失败原因。
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+    - id: tool-review-changes
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: spawn
+        toolName: review_changes
+        agentPreset: reviewer
+        maxDepth: 1

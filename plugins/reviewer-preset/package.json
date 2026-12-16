@@ -1,0 +1,8 @@
+{
+  "name": "@local/dsh-reviewer-preset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "使用项目 reviewer.toml 独立审查变更",
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
