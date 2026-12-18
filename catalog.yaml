@@ -107,7 +107,9 @@ skills:
     dependencies:
       runtime: []
       tools: []
-      references: []
+      references:
+        - "templates/design.md"
+        - "templates/dev.md"
     installation:
       codex_global: "~/.codex/skills/doc-zoey-guidelines"
       mode: symlink
