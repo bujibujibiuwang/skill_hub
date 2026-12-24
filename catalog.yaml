@@ -92,17 +92,18 @@ skills:
       codex_global: "~/.codex/skills/test-zoey-guidelines"
       mode: symlink
   - name: doc-zoey-guidelines
-    version: "0.1.0"
+    version: "0.3.0"
     status: active
     category: documentation
-    description: "维护准确、可追溯且与实现一致的项目开发、设计和需求文档。创建或更新项目文档时使用。"
+    description: "维护准确、可追溯且与实现一致的需求、设计、开发、实验和接口文档。按日期+标题记录算法效果的 badcase 驱动实验，并将采纳结论回写设计；创建或更新项目文档时使用。"
     source:
       type: authored
       path: "skills/doc-zoey-guidelines"
       created_at: "2026-11-13"
     managed_path: "skills/doc-zoey-guidelines"
     applicable_scenarios:
-      - "创建或更新项目的 dev、design、requirements 文档"
+      - "创建或更新项目的 requirements、design、dev、experiments、interface 文档"
+      - "记录算法效果实验：对比对照组与实验组，并闭环到 design"
       - "核对文档与代码、验证证据的一致性，并在变更后同步"
     dependencies:
       runtime: []
@@ -110,6 +111,7 @@ skills:
       references:
         - "templates/design.md"
         - "templates/dev.md"
+        - "templates/experiments.md"
     installation:
       codex_global: "~/.codex/skills/doc-zoey-guidelines"
       mode: symlink

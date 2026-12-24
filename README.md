@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [algorithm-explanation](skills/algorithm-explanation/SKILL.md) | algorithm-documentation | 将需求、代码、公式、模型结果整理成可评审、可追溯的算法说明文档 | 历史对话与既有说明材料提炼 |
 | [business-algorithm-visualizer](skills/business-algorithm-visualizer/SKILL.md) | business-communication | 将供应链、物流、库存、路由、分货、预测和优化逻辑转成业务可理解的图示与解释 | `/Users/zoeywang/Documents/Codex/2026-11-09/referenced-chatgpt-conversation-this-is-an/outputs/business-algorithm-visualizer` |
-| [doc-zoey-guidelines](skills/doc-zoey-guidelines/SKILL.md) | documentation | 维护准确、可追溯且与实现一致的开发、设计和需求文档 | 作者维护 |
+| [doc-zoey-guidelines](skills/doc-zoey-guidelines/SKILL.md) | documentation | 维护需求、设计、开发、实验和接口文档；按日期记录算法效果实验并闭环到设计 | 作者维护 |
 | [karpathy-guidelines](skills/karpathy-guidelines/SKILL.md) | coding | 减少 LLM 编码常见错误：先想再做、最小实现、外科手术式改动、可验证目标 | Karpathy 公开观察（MIT） |
 | [session-context-learner](skills/session-context-learner/SKILL.md) | session-learning | 从 Codex/DeepSeek 会话提炼 code/doc/design/test 四类经验并生成 HTML 报告 | 作者维护 |
 | [session-trace](skills/session-trace/SKILL.md) | session-observability | 把 DSH 会话渲染成单文件、可交互的 HTML 轨迹 | 作者维护 |
