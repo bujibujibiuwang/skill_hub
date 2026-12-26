@@ -72,7 +72,7 @@ metadata:
 
 ## 文档框架模板
 
-创建或重组文档时，按类型查阅 [design.md 模板](templates/design.md)、[dev.md 模板](templates/dev.md) 或 [experiments.md 模板](templates/experiments.md)。模板定义章节框架和阅读后应达到的理解程度，具体子节、粒度和表达形式根据项目确定。维护已有文档时，结合现有结构补足相关内容。
+创建或重组文档时，按类型查阅 [design.md 模板](templates/design.md)、[dev.md 模板](templates/dev.md)、[experiments.md 模板](templates/experiments.md) 或 [interface.md 模板](templates/interface.md)。模板定义章节框架和阅读后应达到的理解程度，具体子节、粒度和表达形式根据项目确定。维护已有文档时，结合现有结构补足相关内容。
 
 ## 工作流程
 
