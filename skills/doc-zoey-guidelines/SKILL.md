@@ -62,7 +62,7 @@ metadata:
 
 ## 文档框架模板
 
-创建或重组文档时，按类型查阅 [design.md 模板](templates/design.md)、[dev.md 模板](templates/dev.md)、[experiments.md 模板](templates/experiments.md) 或 [interface.md 模板](templates/interface.md)。具体子节、粒度和表达形式根据项目确定；维护已有文档时结合现有结构补足内容。
+创建或重组文档时，按类型查阅 [design.md 模板](templates/design.md)、[dev.md 模板](templates/dev.md)、[experiments.md 模板](templates/experiments.md) 或 [interface.md 模板](templates/interface.md)。以每节“应使读者/Agent……”描述的达成效果为主生成文档，其优先级高于【1】【2】【3】等内容提示；具体子节、粒度和表达形式根据项目确定。维护已有文档时结合现有结构补足内容。
 
 ## 工作流程
 

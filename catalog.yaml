@@ -92,7 +92,7 @@ skills:
       codex_global: "~/.codex/skills/test-zoey-guidelines"
       mode: symlink
   - name: doc-zoey-guidelines
-    version: "0.3.2"
+    version: "0.3.3"
     status: active
     category: documentation
     description: "维护准确、可追溯且与实现一致的需求、设计、开发、实验和接口文档。按日期+标题记录算法效果的 badcase 驱动实验，并将采纳结论回写设计；创建或更新项目文档时使用。"
