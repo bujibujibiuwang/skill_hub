@@ -1,0 +1,3 @@
+- insert:
+    - id: session-trace
+      name: '@local/dsh-session-trace'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "会话轨迹",
+    "description": "在左侧栏添加「会话轨迹」入口。选择近期的 DSH 会话或 Codex 会话，生成单文件 HTML 轨迹：DSH 报告与 session-trace 技能一致，Codex 报告由 $CODEX_HOME/sessions 下的 rollout（.jsonl 或 .jsonl.zst）构建。报告保存在会话工作区的 trajectories/ 目录（工作区不可写时退回 ~/.dsh/trajectories），可在面板内预览、用系统浏览器打开、下载、另存到指定目录或复制路径。"
+  }
+}

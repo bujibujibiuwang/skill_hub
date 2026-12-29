@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session trace",
+    "description": "Adds a Session trace entry to the left sidebar. Pick a recent DSH session or a Codex session and generate a standalone HTML trajectory: DSH reports match the session-trace skill, Codex reports are built from $CODEX_HOME/sessions rollouts (plain .jsonl or .jsonl.zst). Reports are saved under the session workspace's trajectories/ directory (or ~/.dsh/trajectories) and can be previewed in the panel, opened in the system browser, downloaded, saved into a directory you pick, or located by path."
+  }
+}

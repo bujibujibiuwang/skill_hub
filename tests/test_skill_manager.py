@@ -15,6 +15,8 @@ class SkillManagerTests(unittest.TestCase):
             "algorithm-explanation",
             "business-algorithm-visualizer",
             "doc-zoey-guidelines",
+            "frontend-slides",
+            "git-commit-push",
             "karpathy-guidelines",
             "session-context-learner",
             "session-trace",
@@ -25,6 +27,14 @@ class SkillManagerTests(unittest.TestCase):
         skill = ROOT / "skills/business-algorithm-visualizer/SKILL.md"
         self.assertTrue(skill.is_file())
         self.assertEqual(MODULE.read_frontmatter(skill)["name"], "business-algorithm-visualizer")
+
+    def test_catalog_lists_managed_agents(self):
+        self.assertEqual(MODULE.agents_in_catalog(), {"reviewer"})
+
+    def test_managed_agent_has_agent_file(self):
+        agent = ROOT / "agents/reviewer.toml"
+        self.assertTrue(agent.is_file())
+        self.assertIn('name = "reviewer"', agent.read_text(encoding="utf-8"))
 
     def test_generic_skill_has_skill_file(self):
         skill = ROOT / "skills/algorithm-explanation/SKILL.md"

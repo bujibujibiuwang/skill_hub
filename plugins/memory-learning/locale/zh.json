@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "记忆学习",
+    "description": "在左侧栏添加「记忆学习」入口。先选择学习项目（由 DSH 或 Codex 会话的 cwd 推导），再选择该项目下的会话，调用当前模型提炼原则类 code/doc/test 与领域类 domain 经验，生成与 session-context-learner 技能一致的 Session Learning Report。domain 范围与报告写入位置都以所选项目为准：报告保存在该项目的 memories/ 目录（项目不是已注册工作区时退回 ~/.dsh/memories），可在面板内预览、用系统浏览器打开、下载、另存到指定目录或复制路径。生成时会把所选会话的可见正文发送给当前模型提供方用于提炼。"
+  }
+}

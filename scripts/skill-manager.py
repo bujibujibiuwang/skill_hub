@@ -55,8 +55,18 @@ def catalog_text() -> str:
     return CATALOG.read_text(encoding="utf-8")
 
 
+def catalog_section(section: str) -> str:
+    text = catalog_text()
+    match = re.search(rf"^{re.escape(section)}:\s*$([\s\S]*?)(?=^\S|\Z)", text, re.M)
+    return match.group(1) if match else ""
+
+
 def names_in_catalog() -> set[str]:
-    return set(re.findall(r"^  - name:\s*([^\s#]+)", catalog_text(), re.M))
+    return set(re.findall(r"^  - name:\s*([^\s#]+)", catalog_section("skills"), re.M))
+
+
+def agents_in_catalog() -> set[str]:
+    return set(re.findall(r"^  - name:\s*([^\s#]+)", catalog_section("agents"), re.M))
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
@@ -83,12 +93,16 @@ def cmd_validate(_: argparse.Namespace) -> int:
             errors.append(f"missing managed Skill: {skill}")
         elif not read_frontmatter(skill).get("name"):
             errors.append(f"missing frontmatter name: {skill}")
+    for name in agents_in_catalog():
+        agent = ROOT / "agents" / f"{name}.toml"
+        if not agent.is_file():
+            errors.append(f"missing managed Agent: {agent}")
     if not names:
         errors.append("catalog.yaml contains no Skills")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"validated {len(names)} Skill(s)")
+    print(f"validated {len(names)} Skill(s) and {len(agents_in_catalog())} Agent(s)")
     return 0
 
 

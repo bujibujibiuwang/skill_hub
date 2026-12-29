@@ -56,10 +56,10 @@ skills:
       codex_global: "~/.codex/skills/business-algorithm-visualizer"
       mode: symlink
   - name: session-context-learner
-    version: "1.9.0"
+    version: "2.0.0"
     status: active
     category: session-learning
-    description: "从 Codex 与 DeepSeek 会话提炼四类可复用经验，通过统一模板生成 Session Learning Report。"
+    description: "从 Codex 与 DeepSeek 会话提炼原则类（code、doc、test）与领域类（domain）经验，通过统一模板生成 Session Learning Report。"
     source:
       type: local
       path: "/Users/zoeywang/.codex/skills/session-context-learner"
@@ -72,10 +72,10 @@ skills:
         - "references/knowledge-contract.md"
         - "assets/report.html"
   - name: test-zoey-guidelines
-    version: "0.1.0"
+    version: "0.3.0"
     status: active
     category: testing
-    description: "编写、执行和审查验证时使用的通用测试准则：先定义通过标准，按风险选择验证层次，用行为用例覆盖边界与反例，只报告实际执行的证据，并判断何时需要独立审查。"
+    description: "编写或审查测试、确定验收标准时使用的三条通用准则，以及运筹优化项目的三条附加规则：独立复算可行性与目标值，数字必须带基线、实例集与种子，先并排对照再选方案。"
     source:
       type: authored
       path: "skills/test-zoey-guidelines"
@@ -117,10 +117,10 @@ skills:
       codex_global: "~/.codex/skills/doc-zoey-guidelines"
       mode: symlink
   - name: karpathy-guidelines
-    version: "0.1.0"
+    version: "0.2.0"
     status: active
     category: coding
-    description: "Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria."
+    description: "Behavioral guidelines to reduce common LLM coding mistakes, with a catalog of forbidden code patterns and corrected examples. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria."
     source:
       type: external
       upstream: "https://x.com/karpathy/status/2015883857489522876"
@@ -134,7 +134,8 @@ skills:
     dependencies:
       runtime: []
       tools: []
-      references: []
+      references:
+        - "forbidden-patterns.md"
     installation:
       codex_global: "~/.codex/skills/karpathy-guidelines"
       mode: symlink
@@ -160,6 +161,65 @@ skills:
     installation:
       codex_global: "~/.codex/skills/session-trace"
       dsh_global: "~/.dsh/skills/session-trace"
+      mode: symlink
+  - name: frontend-slides
+    version: "2.1.0"
+    status: active
+    category: presentation-design
+    description: "Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices."
+    source:
+      type: external
+      upstream: "https://github.com/zarazhangrui/frontend-slides"
+      commit: "9906a34d640d2111f724544cbc50f7f130569ae1"
+      license: "MIT"
+      imported_at: "2026-12-16"
+    managed_path: "skills/frontend-slides"
+    applicable_scenarios:
+      - "创建动画丰富的零依赖 HTML 演示文稿，或从 PPT/PPTX 转换"
+      - "通过可视化风格预览为非设计者挑选演示风格"
+      - "部署演示文稿或导出为 PDF"
+    dependencies:
+      runtime:
+        - "Python 3 + python-pptx（PPTX 转换）"
+        - "Node.js + Playwright（部署与 PDF 导出脚本）"
+      tools: []
+      references:
+        - "STYLE_PRESETS.md"
+        - "viewport-base.css"
+        - "html-template.md"
+        - "animation-patterns.md"
+        - "bold-template-pack/selection-index.json"
+        - "bold-template-pack/templates/"
+        - "scripts/extract-pptx.py"
+        - "scripts/deploy.sh"
+        - "scripts/export-pdf.sh"
+    installation:
+      codex_global: "~/.codex/skills/frontend-slides"
+      dsh_global: "~/.dsh/skills/frontend-slides"
+      claude_global: "~/.claude/skills/frontend-slides"
+      mode: symlink
+  - name: git-commit-push
+    version: "0.1.0"
+    status: active
+    category: git-workflow
+    description: "安全提交并推送本轮代码改动。扫描当前工作区变更，按项目 AGENTS.md 执行验证，只暂存本轮相关文件，生成 commit message，展示计划并在用户确认后执行 commit 和 push。用于用户要求提交、commit、push 或保存本轮改动时；不用于代码审查或冲突解决。"
+    source:
+      type: authored
+      path: "skills/git-commit-push"
+      created_at: "2026-12-24"
+    managed_path: "skills/git-commit-push"
+    applicable_scenarios:
+      - "用户要求提交、commit、push 或保存本轮改动时，按项目规范完成验证、提交与推送"
+      - "工作区存在多个任务的未提交改动时，只暂存并提交本轮相关文件"
+    dependencies:
+      runtime:
+        - "Git"
+      tools: []
+      references: []
+    installation:
+      codex_global: "~/.codex/skills/git-commit-push"
+      dsh_global: "~/.dsh/skills/git-commit-push"
+      claude_global: "~/.claude/skills/git-commit-push"
       mode: symlink
 agents:
   - name: reviewer

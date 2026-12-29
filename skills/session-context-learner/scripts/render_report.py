@@ -10,10 +10,10 @@ from string import Template
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "report.html"
 CATEGORIES = {
-    "code": ("C", "编码原则"),
-    "doc": ("D", "文档维护"),
-    "design": ("G", "设计决策"),
-    "test": ("T", "验证与审查"),
+    "code": ("C", "编码原则", "原则类"),
+    "doc": ("D", "文档维护", "原则类"),
+    "test": ("T", "验证与审查", "原则类"),
+    "domain": ("K", "领域知识", "领域类"),
 }
 STATUSES = {
     "已确认": "ok", "待验证": "warn", "已确认（部分）": "warn",
@@ -66,14 +66,14 @@ def render(report):
     navigation = ['<a href="#summary">摘要</a>']
     cards, overview, sections = [], [], []
     entry_ids = set()
-    for name, (prefix, label) in CATEGORIES.items():
+    for name, (prefix, label, group_label) in CATEGORIES.items():
         group = groups[name]
         entries = group["entries"]
         count = len(entries)
         target = inline(group["target"])
         navigation.append(f'<a href="#{name}">{name} · {count}</a>')
         cards.append(
-            f'<div class="card"><div class="kicker">{name} · {label}</div>'
+            f'<div class="card"><div class="kicker">{group_label} · {name} · {label}</div>'
             f'<a href="#{name}"><div class="big">{count}</div>'
             f'<div class="target">目标：{target}</div></a></div>'
         )
@@ -91,7 +91,7 @@ def render(report):
         ) if rows else '<p class="callout">暂无有证据支持的经验。</p>'
         sections.append(
             f'<section id="{name}"><h2>{name} <span class="count">{count} 条</span></h2>'
-            f'<p class="section-note">{label}。目标文件：{target}</p>{content}</section>'
+            f'<p class="section-note">{group_label}。{label}。目标文件：{target}</p>{content}</section>'
         )
 
     navigation.extend(['<a href="#updates">建议更新</a>', '<a href="#coverage">待验证与来源覆盖</a>'])

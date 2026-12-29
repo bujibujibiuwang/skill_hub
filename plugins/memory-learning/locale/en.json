@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory learning",
+    "description": "Adds a Memory learning entry to the left sidebar. Choose a learning project (derived from DSH or Codex session cwd), then pick sessions from that project and ask the current model to distill reusable code/doc/test principles and project-specific domain lessons into the same Session Learning Report the session-context-learner skill produces. The domain scope and report destination follow the chosen project: reports are saved under that project's memories/ directory (or ~/.dsh/memories when the project is not a registered workspace), and can be previewed in the panel, opened in the system browser, downloaded, saved into a directory you pick, or located by path. Generating sends the selected sessions' visible text to the model provider."
+  }
+}

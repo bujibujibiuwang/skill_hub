@@ -1,6 +1,6 @@
 ---
 name: karpathy-guidelines
-description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
+description: Behavioral guidelines to reduce common LLM coding mistakes, with a catalog of forbidden code patterns and corrected examples. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
 license: MIT
 ---
 
@@ -80,3 +80,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Keep intermediate values local. Store them on the object only when later steps or repeated calls need them.
 
 Can a new reader tell why each decision matters and when each field is ready to use?
+
+## 6. Forbidden Patterns Catalog
+
+See [forbidden-patterns.md](forbidden-patterns.md) for 20 concrete cases. Each case shows an explicitly forbidden code block, why it is banned, and the corrected version. The catalog maps to sections 1–5 above.
+
+Apply these bans to code you add or change. If you notice a violation outside your task, report it rather than fixing it.

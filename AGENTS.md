@@ -2,7 +2,7 @@
 
 ## Scope
 
-- `skills/` is the only maintained copy of user-managed Skills in this repository.
+- Maintained assets live in `skills/` (Skills), `plugins/` (DSH plugin bundles), and `agents/` (Codex agent TOML files).
 - Do not modify Codex built-in Skills under `~/.codex/skills/.system/`.
 - Never move or delete an original source during import. Record its absolute path in `catalog.yaml`.
 - Global installation must use symlinks pointing into this repository.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Session trace">
+  <path d="M9 10.5h18M9 18h18M9 25.5h11" fill="none" stroke="#247BBF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="10.5" r="3" fill="#247BBF"/>
+  <circle cx="21.5" cy="18" r="3" fill="#247BBF"/>
+  <circle cx="17" cy="25.5" r="3" fill="#247BBF"/>
+</svg>

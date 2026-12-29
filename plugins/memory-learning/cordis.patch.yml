@@ -1,0 +1,3 @@
+- insert:
+    - id: memory-learning
+      name: '@local/dsh-memory-learning'
